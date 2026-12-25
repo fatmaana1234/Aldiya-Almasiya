@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0B3C7A;
+  --color-brand-royal: #1476C6;
+  --color-brand-sky: #DFF2FF;
+  --color-brand-aqua: #7ED3E8;
+  --color-brand-gold: #C9A44C;
+  --color-brand-ink: #102A49;
+  --color-brand-muted: #4A6585;
+
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    direction: rtl;
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  /* Smooth anchor accessibility */
+  :focus-visible {
+    outline: 2px solid #1476C6;
+    outline-offset: 3px;
+  }
+}
+
+/* Water wave gentle drift */
+@keyframes wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2%, 4px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wave-drift-reverse {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, -3px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-drift 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-reverse {
+  animation: wave-drift-reverse 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle diamond gleam sweep across the logo emblem */
+@keyframes diamond-gleam {
+  0%, 72% {
+    transform: translate3d(160%, -160%, 0) rotate(25deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.72;
+  }
+  92%, 100% {
+    transform: translate3d(-160%, 160%, 0) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.logo-gleam-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-gleam-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    90deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.78) 50%,
+    transparent 65%
+  );
+  animation: diamond-gleam 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Floating subtle water bubbles */
+@keyframes bubble-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.06);
+    opacity: 0.6;
+  }
+}
+
+.animate-bubble-1 {
+  animation: bubble-float 7s ease-in-out infinite;
+}
+
+.animate-bubble-2 {
+  animation: bubble-float 9.5s ease-in-out infinite 1.2s;
+}
+
+.animate-bubble-3 {
+  animation: bubble-float 8s ease-in-out infinite 2.4s;
+}
+
+/* Reveal utility (visible by default for zero-latency access; enhances when JS observes) */
+.reveal-section {
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Gentle water shimmer gradient for hero background */
+.water-hero-bg {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(126, 211, 232, 0.34), transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.85), transparent 40%),
+    linear-gradient(180deg, #EAF6FF 0%, #DFF2FF 48%, #CBEAFF 100%);
+}
+
+/* Gold hairline divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 164, 76, 0.85) 25%,
+    rgba(201, 164, 76, 0.95) 50%,
+    rgba(201, 164, 76, 0.85) 75%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-slow,
+  .animate-wave-reverse,
+  .logo-gleam-wrap::after,
+  .animate-bubble-1,
+  .animate-bubble-2,
+  .animate-bubble-3 {
+    animation: none !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
