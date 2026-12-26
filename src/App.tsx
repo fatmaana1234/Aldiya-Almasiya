@@ -15,6 +15,7 @@ import { FaqSection } from './components/FaqSection';
 import { ConsultationFormSection } from './components/ConsultationFormSection';
 import { ContactFooterSection } from './components/ContactFooterSection';
 import { FloatingActions } from './components/FloatingActions';
+import { ProjectDownloadButton } from './components/ProjectDownloadButton';
 
 export default function App() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
       </main>
       <ContactFooterSection />
       <FloatingActions />
+      <ProjectDownloadButton />
     </div>
   );
 }

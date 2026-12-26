@@ -20,7 +20,7 @@ export const COMPANY = {
   slogan: 'حماية تدوم... وراحة بلا تسريب',
   heroHook: 'لَا تُحَاتِي رُطُوبَةَ السَّقْفِ',
   heroSupport: 'سقفك يستحق الأمان... ونحن هنا لحمايته',
-  logoSrc: './assets/aistudio/business_a4aeb755.webp',
+  logoSrc: `${import.meta.env.BASE_URL}assets/aistudio/business_a4aeb755.webp`,
   socialLinks: {
     instagram: 'https://www.instagram.com/aldiya.almasiya.om',
     facebook: 'https://www.facebook.com/aldiya.almasiya.om',
